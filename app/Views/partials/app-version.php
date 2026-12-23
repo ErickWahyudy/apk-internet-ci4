@@ -1,0 +1,1 @@
+<span>APP version 1.0.0</span>

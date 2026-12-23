@@ -1,0 +1,4 @@
+<?= $this->extend('partials/main') ?>
+<?= $this->section('content') ?>
+<div class="container py-5"><div class="row justify-content-center"><div class="col-md-5"><div class="card shadow-sm"><div class="card-body p-4"><h3 class="mb-3">Login Aplikasi Internet</h3><?php if(session()->getFlashdata('error')): ?><div class="alert alert-danger"><?= esc(session()->getFlashdata('error')) ?></div><?php endif ?><form method="post" action="<?= base_url('internet/login') ?>"><?= csrf_field() ?><div class="mb-3"><label class="form-label">Username / Email / No. HP</label><input class="form-control" name="username" value="<?= esc(old('username')) ?>" required></div><div class="mb-3"><label class="form-label">Password</label><input class="form-control" type="password" name="password" required></div><button class="btn btn-primary w-100">Masuk</button></form></div></div></div></div></div>
+<?= $this->endSection() ?>
