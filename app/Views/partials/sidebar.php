@@ -223,9 +223,9 @@ $isPelanggan = ($account_type === 'pelanggan');
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link menu-link" href="/internet/pelanggan/tagihan">
-                        <i class="mdi mdi-file-document-outline"></i>
-                        <span>Daftar Tagihan Saya</span>
+                    <a class="nav-link menu-link" href="pelanggan-profil">
+                        <i class="mdi mdi-account-cog-outline"></i>
+                        <span>Profil Pelanggan</span>
                     </a>
                 </li>
                 <?php endif; ?>

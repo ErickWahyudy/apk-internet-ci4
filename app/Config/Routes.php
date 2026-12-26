@@ -230,16 +230,13 @@ $routes->get('home/api/v1/struk/tagihan-lain/(:segment)', 'Struk::apiTagihanLain
 | PELANGGAN INTERNET - DASHBOARD
 |--------------------------------------------------------------------------
 */
-$routes->get('pelanggan/home', 'Pelanggan\\Dashboard::index', ['filter' => 'jwt']);
+$routes->get('pelanggan-home', 'Pelanggan\\Dashboard::index', ['filter' => 'jwt']);
 
-/*
-|--------------------------------------------------------------------------
-| PELANGGAN INTERNET - TAGIHAN
-|--------------------------------------------------------------------------
-*/
-$routes->get('internet/pelanggan/tagihan', 'Pelanggan\\Tagihan::index', ['filter' => 'jwt']);
-$routes->get('home/api/v1/pelanggan/tagihan', 'Pelanggan\\TagihanApi::index', ['filter' => 'jwt']);
-$routes->get('home/api/v1/pelanggan/tagihan/(:num)', 'Pelanggan\\TagihanApi::show/$1', ['filter' => 'jwt']);
+// Profil Pelanggan
+$routes->get('pelanggan-profil', 'Pelanggan\\Profil::index', ['filter' => 'jwt']);
+$routes->get('home/api/v1/profil-pelanggan', 'Pelanggan\\Profil::apiDetail', ['filter' => 'jwt']);
+$routes->put('home/api/v1/profil-pelanggan', 'Pelanggan\\Profil::apiUbah', ['filter' => 'jwt']);
+$routes->put('home/api/v1/profil-pelanggan/maps', 'Pelanggan\\Profil::apiUbahMaps', ['filter' => 'jwt']);
 
 /*
 |--------------------------------------------------------------------------
