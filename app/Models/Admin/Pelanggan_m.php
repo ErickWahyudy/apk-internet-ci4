@@ -170,9 +170,32 @@ class Pelanggan_m extends Model
         }
     }
 
+    public function ubahCatatanPelanggan(string $id, string $catatan): bool
+    {
+        return $this->dbInternet->table('tb_pelanggan')
+            ->where('id_pelanggan', $id)
+            ->update(['catatan' => $catatan]);
+    }
+
     public function ubahStatusPelanggan(string $id, string $status): bool
     {
         return $this->dbInternet->table('tb_pelanggan')->where('id_pelanggan', $id)->update(['status_plg' => $status]);
+    }
+
+    public function ubahPasswordPelanggan(string $id, array $data): bool
+    {
+        return $this->dbInternet->table('tb_pelanggan')->where('id_pelanggan', $id)->update($data);
+    }
+
+    public function detailPelangganByEmail(string $email): ?array
+    {
+        $data = $this->dbInternet->table('tb_pelanggan p')
+            ->select('p.*,pk.paket,pk.tarif,m.latitude,m.longitude')
+            ->join('tb_paket pk', 'pk.id_paket = p.id_paket', 'left')
+            ->join('tb_maps m', 'm.id_maps = p.id_maps', 'left')
+            ->where('p.email', $email)
+            ->get()->getRowArray();
+        return $data ?: null;
     }
 
     public function hapusPelanggan(string $id): bool

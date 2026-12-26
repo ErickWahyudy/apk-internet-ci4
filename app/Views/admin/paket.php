@@ -94,7 +94,7 @@
                                                     <th>ID Paket</th>
                                                     <th>Nama Paket</th>
                                                     <th>Tarif</th>
-                                                    <th>PPN (%)</th>
+                                                    <th>PPN (Rp)</th>
                                                     <th>QRIS</th>
                                                     <th>Aksi</th>
                                                 </tr>
@@ -135,7 +135,7 @@
                                 step="1">
                         </div>
                         <div class="mb-3">
-                            <label for="add_ppn" class="form-label">PPN (%)</label>
+                            <label for="add_ppn" class="form-label">PPN (Rp)</label>
                             <input type="number" name="ppn" id="add_ppn" class="form-control" min="0" step="0.01"
                                 value="0" required>
                         </div>
@@ -178,7 +178,7 @@
                                 step="1">
                         </div>
                         <div class="mb-3">
-                            <label for="edit_ppn" class="form-label">PPN (%)</label>
+                            <label for="edit_ppn" class="form-label">PPN (Rp)</label>
                             <input type="number" name="ppn" id="edit_ppn" class="form-control" min="0" step="0.01"
                                 required>
                         </div>
@@ -312,7 +312,7 @@
                     <td>${escapeHtml(id)}</td>
                     <td>${escapeHtml(p.paket ?? '')}</td>
                     <td>${escapeHtml(formatRupiah(p.tarif))}</td>
-                    <td>${escapeHtml(p.ppn ?? 0)}%</td>
+                    <td>${escapeHtml(p.ppn ?? 0)} Rp</td>
                     <td class="text-center">${qrisHtml}</td>
                     <td>
                         <div class="paket-action">

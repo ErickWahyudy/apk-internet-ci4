@@ -72,8 +72,8 @@
                     <div class="col-lg-12">
                         <div class="text-center mt-sm-5 mb-4 text-white-50">
                             <a href="/" class="d-inline-block auth-logo">
-                                <img src="/assets/images/sso-logo-white.png" alt="Single Sign-On"
-                                    style="max-width:70%;">
+                                <img src="/assets/images/kassandra-logo-wifi.png" alt="Single Sign-On"
+                                    style="max-width:50%;">
                             </a>
                         </div>
                     </div>
@@ -103,8 +103,7 @@
 
                                     <p class="text-muted">
                                         <span class="text-dark mb-2 mt-4 fw-semibold">
-                                            Single Sign-On<br>
-                                            Universitas Muhammadiyah Ponorogo
+                                            <?= lang('Errors.error') ?> <?= esc($code) ?>
                                         </span>
                                     </p>
 
@@ -148,6 +147,7 @@
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="text-center">
+                            <br>
                             <p class="mb-0">
                                 &copy;
                                 <script>
@@ -155,7 +155,7 @@
                                 </script>
                                 |
                                 <a href="https://lpsi.umpo.ac.id" target="_blank">
-                                    LPSI - Universitas Muhammadiyah Ponorogo
+                                    <b>KASSANDRAWiFi</b>
                                 </a>
                                 | All rights reserved.
                             </p>

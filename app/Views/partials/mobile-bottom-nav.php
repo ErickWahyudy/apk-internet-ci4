@@ -1,7 +1,9 @@
 <?php
-$roles = session()->get('roles') ?? [];
-$isMahasiswa = in_array('mahasiswa', $roles);
-$profileUrl = $isMahasiswa ? 'profile_mhs' : 'profile';
+$account_type = session()->get('account_type');
+$isAdmin = ($account_type === 'admin');
+$isTeknisi = ($account_type === 'teknisi');
+$isPelanggan = ($account_type === 'pelanggan');
+$dashboardUrl = $isAdmin ? 'admin-home' : ($isPelanggan ? 'pelanggan-home' : ($isTeknisi ? 'teknisi-home' : '/'));
 ?>
 <style>
 .mobile-bottom-nav {
@@ -26,7 +28,6 @@ $profileUrl = $isMahasiswa ? 'profile_mhs' : 'profile';
         background: var(--vz-card-bg, var(--vz-body-bg, #fff));
         border-top: 1px solid var(--vz-border-color, #e9edf3);
         box-shadow: 0 -4px 18px rgba(15, 23, 42, .08);
-        transition: background-color .2s ease, border-color .2s ease;
     }
 
     .mobile-nav-item {
@@ -82,11 +83,6 @@ $profileUrl = $isMahasiswa ? 'profile_mhs' : 'profile';
         color: var(--vz-body-color, #ced4da);
     }
 
-    html[data-layout-mode="dark"] .mobile-nav-item:hover,
-    html[data-bs-theme="dark"] .mobile-nav-item:hover {
-        color: var(--vz-primary, #a5b4fc);
-    }
-
     html[data-layout-mode="dark"] .mobile-nav-logout,
     html[data-bs-theme="dark"] .mobile-nav-logout {
         color: #ff6b78;
@@ -99,35 +95,41 @@ $profileUrl = $isMahasiswa ? 'profile_mhs' : 'profile';
     }
 }
 </style>
-
 <nav class="mobile-bottom-nav">
-    <a href="<?= site_url('/') ?>" class="mobile-nav-item">
+    <a href="<?= site_url($dashboardUrl) ?>" class="mobile-nav-item">
         <i class="mdi mdi-home-outline"></i>
-        <span>Beranda</span>
+        <span>Dashboard</span>
     </a>
-
-    <a href="<?= site_url('kalender') ?>" class="mobile-nav-item">
-        <i class="mdi mdi-calendar-month-outline"></i>
-        <span>Kalender</span>
+    <?php if ($isAdmin): ?>
+    <a href="<?= site_url('admin-pelanggan') ?>" class="mobile-nav-item">
+        <i class="mdi mdi-account-group-outline"></i>
+        <span>Pelanggan</span>
     </a>
-
-    <?php if (!$isMahasiswa): ?>
-    <a href="<?= site_url('presensi_harian') ?>" class="mobile-nav-item">
-        <div
-            style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--vz-body-color, var(--vz-secondary-color, #64748b)); text-decoration: none; font-size: 10px; font-weight: 600; padding: 3px 0;">
-            <img src="/assets/icon/face-id-logo.png" alt="Face ID" style="width: 50%; height: 50%;">
-            <span>Presensi</span>
-        </div>
+    <a href="<?= site_url('admin-tagihan-bulanan') ?>" class="mobile-nav-item">
+        <i class="mdi mdi-file-document-outline"></i>
+        <span>Tagihan</span>
+    </a>
+    <a href="<?= site_url('admin-maps') ?>" class="mobile-nav-item">
+        <i class="mdi mdi-map-marker-radius"></i>
+        <span>Peta</span>
+    </a>
+    <?php elseif ($isPelanggan): ?>
+    <a href="<?= site_url('internet/pelanggan/tagihan') ?>" class="mobile-nav-item">
+        <i class="mdi mdi-file-document-outline"></i>
+        <span>Tagihan Saya</span>
+    </a>
+    <?php elseif ($isTeknisi): ?>
+    <a href="<?= site_url('teknisi/home') ?>" class="mobile-nav-item">
+        <i class="mdi mdi-tools"></i>
+        <span>Panel Teknisi</span>
     </a>
     <?php endif; ?>
-
-    <a href="<?= site_url('berita_update') ?>" class="mobile-nav-item">
-        <i class="mdi mdi-newspaper-variant-outline"></i>
-        <span>Apps Info</span>
+    <a href="<?= site_url($isPelanggan ? 'profile' : 'profile') ?>" class="mobile-nav-item">
+        <i class="mdi mdi-account-outline"></i>
+        <span>Profil</span>
     </a>
-
-    <a href="<?= site_url($profileUrl) ?>" class="mobile-nav-item">
-        <i class="mdi mdi-account-edit-outline"></i>
-        <span>Update Akun</span>
+    <a href="<?= site_url('logout') ?>" class="mobile-nav-item mobile-nav-logout">
+        <i class="mdi mdi-logout"></i>
+        <span>Keluar</span>
     </a>
 </nav>

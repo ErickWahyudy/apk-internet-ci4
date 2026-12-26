@@ -20,13 +20,13 @@ class Auth extends BaseController
             if ($decoded && ($decoded->type ?? '') === 'access') {
                 $data = $decoded->data ?? new \stdClass();
                 if (($data->level ?? '') === 'Administrator') {
-                    return redirect()->to(base_url('admin/home'));
+                    return redirect()->to(base_url('admin-home'));
                 }
                 if (($data->level ?? '') === 'Teknisi') {
-                    return redirect()->to(base_url('teknisi/home'));
+                    return redirect()->to(base_url('teknisi-home'));
                 }
                 if (($data->level ?? '') === 'Pelanggan') {
-                    return redirect()->to(base_url('pelanggan/home'));
+                    return redirect()->to(base_url('pelanggan-home'));
                 }
             }
         }
@@ -51,18 +51,18 @@ class Auth extends BaseController
         $password = md5($passwordInput);
         $user = $this->loginModel->admin($identity, $password);
         $role = 'Administrator';
-        $redirect = 'admin/home';
+        $redirect = 'admin-home';
         $accountType = 'admin';
         if (!$user) {
             $user = $this->loginModel->pelanggan($identity, $password);
             $role = 'Pelanggan';
-            $redirect = 'pelanggan/home';
+            $redirect = 'pelanggan-home';
             $accountType = 'pelanggan';
         }
         if (!$user) {
             $user = $this->loginModel->teknisi($identity, $password);
             $role = 'Teknisi';
-            $redirect = 'teknisi/home';
+            $redirect = 'teknisi-home';
             $accountType = 'teknisi';
         }
         if (!$user) {

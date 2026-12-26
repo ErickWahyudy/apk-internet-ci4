@@ -50,7 +50,7 @@
         <div class="main-content">
             <div class="page-content">
                 <div class="container-fluid">
-                    <?php echo view('/partials/page-title', ['pagetitle' => 'Laporan', 'title' => 'Laporan Keuangan']); ?>
+                    <?php echo view('/partials/page-title', ['pagetitle' => 'Administrator', 'title' => 'Laporan Keuangan']); ?>
                     <div class="card">
                         <div class="card-header">
                             <h5 class="card-title mb-0">Laporan Pemasukan dan Pengeluaran</h5>

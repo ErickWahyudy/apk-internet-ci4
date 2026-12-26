@@ -8,20 +8,20 @@ $isPelanggan = ($account_type === 'pelanggan');
 <div class="app-menu navbar-menu">
     <!-- LOGO -->
     <div class="navbar-brand-box">
-        <a href="/admin/home" class="logo logo-dark">
+        <a href="admin_home" class="logo logo-dark">
             <span class="logo-sm">
-                <img src="/assets/images/sso-logo.png" alt="Logo" height="45">
+                <img src="/assets/images/logo.png" alt="Logo" height="45">
             </span>
             <span class="logo-lg">
-                <img src="/assets/images/sso-logo.png" alt="Logo" height="45">
+                <img src="/assets/images/logo.png" alt="Logo" height="45">
             </span>
         </a>
-        <a href="/admin/home" class="logo logo-light">
+        <a href="admin_home" class="logo logo-light">
             <span class="logo-sm">
-                <img src="/assets/images/sso-logo.png" alt="Logo" height="45">
+                <img src="/assets/images/logo.png" alt="Logo" height="45">
             </span>
             <span class="logo-lg">
-                <img src="/assets/images/sso-logo.png" alt="Logo" height="45">
+                <img src="/assets/images/logo.png" alt="Logo" height="45">
             </span>
         </a>
         <button type="button" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover"
@@ -42,21 +42,21 @@ $isPelanggan = ($account_type === 'pelanggan');
 
                 <?php if ($isAdmin): ?>
                 <li class="nav-item">
-                    <a class="nav-link menu-link" href="/admin/home">
+                    <a class="nav-link menu-link" href="admin-home">
                         <i class="mdi mdi-speedometer"></i>
                         <span>Dashboard</span>
                     </a>
                 </li>
                 <?php elseif ($isPelanggan): ?>
                 <li class="nav-item">
-                    <a class="nav-link menu-link" href="/pelanggan/home">
+                    <a class="nav-link menu-link" href="pelanggan-home">
                         <i class="mdi mdi-speedometer"></i>
                         <span>Dashboard</span>
                     </a>
                 </li>
                 <?php elseif ($isTeknisi): ?>
                 <li class="nav-item">
-                    <a class="nav-link menu-link" href="/teknisi/home">
+                    <a class="nav-link menu-link" href="teknisi-home">
                         <i class="mdi mdi-speedometer"></i>
                         <span>Dashboard</span>
                     </a>
@@ -77,119 +77,141 @@ $isPelanggan = ($account_type === 'pelanggan');
                     <span>ADMINISTRATOR</span>
                 </li>
 
+                <!-- DATA PAKET INTERNET -->
                 <li class="nav-item">
-                    <a class="nav-link menu-link" href="#sidebarAdminInternet" data-bs-toggle="collapse" role="button"
-                        aria-expanded="false" aria-controls="sidebarAdminInternet">
-                        <i class="mdi mdi-shield-account"></i>
-                        <span>Manajemen</span>
+                    <a href="admin-paket" class="nav-link menu-link">
+                        <i class="mdi mdi-wifi"></i>
+                        <span>Data Paket Internet</span>
                     </a>
+                </li>
 
-                    <div class="collapse menu-dropdown" id="sidebarAdminInternet">
+                <!-- MANAJEMEN PELANGGAN -->
+                <li class="nav-item">
+                    <a class="nav-link menu-link" href="#sidebarAdminPelanggan" data-bs-toggle="collapse" role="button"
+                        aria-expanded="false" aria-controls="sidebarAdminPelanggan">
+                        <i class="mdi mdi-account-group-outline"></i>
+                        <span>Pelanggan</span>
+                    </a>
+                    <div class="collapse menu-dropdown" id="sidebarAdminPelanggan">
                         <ul class="nav nav-sm flex-column">
                             <li class="nav-item">
-                                <a href="/internet/admin/paket" class="nav-link menu-link">
-                                    <i class="mdi mdi-wifi"></i>
-                                    <span>Data Paket Internet</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="/internet/admin/pelanggan" class="nav-link menu-link">
-                                    <i class="mdi mdi-account-group-outline"></i>
+                                <a href="admin-pelanggan" class="nav-link menu-link">
+                                    <i class="mdi mdi-account-multiple-outline"></i>
                                     <span>Data Pelanggan</span>
                                 </a>
                             </li>
-
                             <li class="nav-item">
-                                <a href="/internet/admin/tagihan/buat" class="nav-link menu-link">
+                                <a href="admin-maps" class="nav-link menu-link">
+                                    <i class="mdi mdi-map-marker-radius"></i>
+                                    <span>Data Peta Pelanggan</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- MANAJEMEN TAGIHAN -->
+                <li class="nav-item">
+                    <a class="nav-link menu-link" href="#sidebarAdminTagihan" data-bs-toggle="collapse" role="button"
+                        aria-expanded="false" aria-controls="sidebarAdminTagihan">
+                        <i class="mdi mdi-file-multiple-outline"></i>
+                        <span>Manajemen Tagihan</span>
+                    </a>
+                    <div class="collapse menu-dropdown" id="sidebarAdminTagihan">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item">
+                                <a href="admin-tagihan-buat" class="nav-link menu-link">
                                     <i class="mdi mdi-file-document-plus-outline"></i>
                                     <span>Buat Tagihan Baru</span>
                                 </a>
                             </li>
-
                             <li class="nav-item">
-                                <a href="/internet/admin/tagihan-bulanan" class="nav-link menu-link">
+                                <a href="admin-tagihan-bulanan" class="nav-link menu-link">
                                     <i class="mdi mdi-file-document-outline"></i>
                                     <span>Manajemen Tagihan</span>
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="/internet/admin/tagihan-lunas" class="nav-link menu-link">
+                                <a href="admin-tagihan-lunas" class="nav-link menu-link">
                                     <i class="mdi mdi-file-document-check-outline"></i>
                                     <span>Tagihan Lunas</span>
                                 </a>
                             </li>
-
                             <li class="nav-item">
-                                <a href="/internet/admin/tagihan/konfirmasi" class="nav-link menu-link">
+                                <a href="admin-konfirmasi-bayar" class="nav-link menu-link">
                                     <i class="mdi mdi-check-circle-outline"></i>
                                     <span>Konfirmasi Pembayaran Tagihan</span>
                                 </a>
                             </li>
-
-                            <li class="nav-item">
-                                <a href="/internet/admin/tagihan-lain" class="nav-link menu-link">
-                                    <i class="mdi mdi-receipt-text-outline"></i>
-                                    <span>Manajemen Tagihan Lain</span>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a href="/internet/admin/pengeluaran" class="nav-link menu-link">
-                                    <i class="mdi mdi-cash-minus"></i>
-                                    <span>Manajemen Pengeluaran</span>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a href="/internet/admin/laporan" class="nav-link menu-link">
-                                    <i class="mdi mdi-chart-box-outline"></i>
-                                    <span>Laporan</span>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a href="/internet/admin/informasi" class="nav-link menu-link">
-                                    <i class="mdi mdi-information-outline"></i>
-                                    <span>Informasi</span>
-                                </a>
-                            </li>
-
                         </ul>
                     </div>
                 </li>
 
+                <!-- MANAJEMEN TAGIHAN LAIN -->
                 <li class="nav-item">
-                    <a class="nav-link menu-link" href="#sidebarAdminInternet" data-bs-toggle="collapse" role="button"
-                        aria-expanded="false" aria-controls="sidebarAdminInternet">
-                        <i class="mdi mdi-shield-account"></i>
-                        <span>Manajemen</span>
+                    <a href="admin-tagihan-lain" class="nav-link menu-link">
+                        <i class="mdi mdi-receipt-text-outline"></i>
+                        <span>Manajemen Tagihan Lain</span>
                     </a>
-                    <div class="collapse menu-dropdown" id="sidebarAdminInternet">
-                        <ul class="nav nav-sm flex-column">
+                </li>
 
-                            <li class="nav-item">
-                                <a href="/internet/admin/informasi" class="nav-link menu-link">
-                                    <i class="mdi mdi-information-outline"></i>
-                                    <span>Informasi</span>
-                                </a>
-                            </li>
+                <!-- MANAJEMEN PENGELUARAN -->
+                <li class="nav-item">
+                    <a href="admin-pengeluaran" class="nav-link menu-link">
+                        <i class="mdi mdi-cash-minus"></i>
+                        <span>Manajemen Pengeluaran</span>
+                    </a>
+                </li>
 
-                            <li class="nav-item">
-                                <a href="/internet/admin/feedback" class="nav-link menu-link">
-                                    <i class="mdi mdi-message-text-outline"></i>
-                                    <span>Feedback</span>
-                                </a>
-                            </li>
+                <!-- LAPORAN -->
+                <li class="nav-item">
+                    <a href="admin-laporan" class="nav-link menu-link">
+                        <i class="mdi mdi-chart-box-outline"></i>
+                        <span>Laporan</span>
+                    </a>
+                </li>
+                <?php endif; ?>
 
-                            <li class="nav-item">
-                                <a href="/internet/admin/email" class="nav-link menu-link">
-                                    <i class="mdi mdi-email-outline"></i>
-                                    <span>Email</span>
-                                </a>
-                            </li>
+                <!-- PENGATURAN -->
+                <li class="menu-title">
+                    <i class="ri-more-fill"></i>
+                    <span>PENGATURAN</span>
+                </li>
 
-                        </ul>
-                    </div>
+                <?php if ($isAdmin): ?>
+                <li class="nav-item">
+                    <a href="admin-informasi" class="nav-link menu-link">
+                        <i class="mdi mdi-information-outline"></i>
+                        <span>Informasi</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="admin-feedback" class="nav-link menu-link">
+                        <i class="mdi mdi-message-text-outline"></i>
+                        <span>Feedback</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="admin-email" class="nav-link menu-link">
+                        <i class="mdi mdi-email-outline"></i>
+                        <span>Email</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="admin-akun-admin" class="nav-link menu-link">
+                        <i class="mdi mdi-account-cog-outline"></i>
+                        <span>Akun Admin</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="admin-backup-database" class="nav-link menu-link">
+                        <i class="mdi mdi-database-export-outline"></i>
+                        <span>Backup Database</span>
+                    </a>
                 </li>
                 <?php endif; ?>
 
@@ -223,32 +245,25 @@ $isPelanggan = ($account_type === 'pelanggan');
                 </li>
                 <?php endif; ?>
 
-                <!-- PENGATURAN -->
-                <li class="menu-title">
-                    <i class="ri-more-fill"></i>
-                    <span>Pengaturan</span>
-                </li>
-
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                     <a class="nav-link menu-link" href="/profile">
                         <i class="mdi mdi-account-cog-outline"></i>
                         <span>Profil Pengguna</span>
                     </a>
                 </li>
 
-                <!-- FAQ -->
                 <li class="nav-item">
                     <a class="nav-link menu-link" href="/pages-faqs">
                         <i class="mdi mdi-help-circle"></i>
                         <span>Pusat Bantuan</span>
                     </a>
-                </li>
+                </li> -->
 
                 <!-- LOGOUT -->
                 <li class="nav-item">
                     <a class="nav-link menu-link" href="/logout">
                         <i class="mdi mdi-logout"></i>
-                        <span>Keluar dari Aplikasi</span>
+                        <span>Keluar</span>
                     </a>
                 </li>
 

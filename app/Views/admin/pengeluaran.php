@@ -91,7 +91,7 @@
         <div class="main-content">
             <div class="page-content">
                 <div class="container-fluid">
-                    <?php echo view('/partials/page-title', ['pagetitle' => 'Internet', 'title' => 'Data Pengeluaran']); ?>
+                    <?php echo view('/partials/page-title', ['pagetitle' => 'Administrator', 'title' => 'Data Pengeluaran']); ?>
                     <div class="card pengeluaran-card">
                         <div class="card-header">
                             <h5 class="card-title mb-0">Manajemen Pengeluaran Internet</h5>
@@ -418,7 +418,7 @@
                     [25, 50, 100, 500, 1000]
                 ],
                 order: [
-                    [4, 'desc']
+                    [0, 'asc']
                 ],
                 language: {
                     lengthMenu: 'Tampilkan _MENU_ data',

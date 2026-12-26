@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'apps-umpo-offline-v1';
+const CACHE_NAME = 'kassandra-wifi-offline-v1';
 const OFFLINE_URL = '/offline.html';
 self.addEventListener('install', event => {
     event.waitUntil((async () => {
@@ -11,7 +11,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
     event.waitUntil((async () => {
         const keys = await caches.keys();
-        await Promise.all(keys.filter(key => key.startsWith('apps-umpo-') && key !== CACHE_NAME).map(key => caches.delete(key)));
+        await Promise.all(keys.filter(key => key.startsWith('kassandra-wifi-') && key !== CACHE_NAME).map(key => caches.delete(key)));
         await self.clients.claim();
     })());
 });
@@ -33,7 +33,7 @@ self.addEventListener('fetch', event => {
             } catch (error) {
                 const offline = await caches.match(OFFLINE_URL);
                 if (offline) return offline;
-                return new Response('Koneksi internet diperlukan untuk menggunakan APPS UMPO.', {
+                return new Response('Koneksi internet diperlukan untuk menggunakan Kassandra WiFi.', {
                     status: 503,
                     headers: {
                         'Content-Type': 'text/plain; charset=utf-8',

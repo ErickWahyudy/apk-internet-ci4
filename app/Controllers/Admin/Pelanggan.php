@@ -26,18 +26,13 @@ class Pelanggan extends BaseController
     protected string $telegramChatIDMaps = '-1001769208109';
 
     // GOOGLE MAPS STATIC API KEY
-    protected string $googleMapsApiKey = 'AIzaSyAo1o7UQmN2dVZ718qNqruhTFqkpFPuIws&callback=initMap';
+    protected string $googleMapsApiKey = 'AIzaSyAo1o7UQmN2dVZ718qNqruhTFqkpFPuIws';
 
     protected string $urlLogin = 'https://wifi.kassandra.my.id';
-    protected string $urlIklan1 = 'https://wifi.kassandra.my.id/themes/kassandra-wifi/img/img/iklan1.jpg';
-    protected string $urlKassandra = 'https://wifi.kassandra.my.id/themes/kassandra-wifi/img/img/kassandra.jpg';
-    protected string $urlIklan3 = 'https://wifi.kassandra.my.id/themes/kassandra-wifi/img/img/iklan3.jpg';
-    protected string $urlPayment = 'https://wifi.kassandra.my.id/themes/kassandra-wifi/img/img/payment.png';
-    protected string $urlWifi = 'https://wifi.kassandra.my.id/themes/kassandra-wifi/img/img/wifi.png';
+    protected string $urlWifi = 'https://wifi.kassandra.my.id/assets/images/logo.png';
 
     public function __construct()
     {
-        date_default_timezone_set('Asia/Jakarta');
         $this->Pelanggan_m = new Pelanggan_m();
         helper(['url', 'form']);
     }
@@ -238,31 +233,60 @@ class Pelanggan extends BaseController
 
     private function templateEmail(string $isi): string
     {
-        return '
-        <div style="font-family:Roboto,Arial,sans-serif;color:#222;max-width:650px;margin:auto;">
-            <div style="border:1px dashed #253f59;background:lavender;padding:20px;font-size:15px;line-height:1.8;">
-                ' . $isi . '
-                <p style="text-align:center;margin-top:25px;">
-                    <a href="' . $this->urlLogin . '" target="_blank"
-                       style="color:#fff;background-color:#589bf2;border-radius:15px;padding:12px 24px;text-decoration:none;">
-                        <b>Login Aplikasi KassandraWiFi</b>
-                    </a>
-                </p>
-            </div>
-            <div style="padding:15px;text-align:center;">
-                <img src="' . $this->urlIklan1 . '" style="width:35%;max-width:220px;">
-                <img src="' . $this->urlKassandra . '" style="width:60%;max-width:350px;">
-                <br>
-                <img src="' . $this->urlIklan3 . '" style="width:35%;max-width:220px;">
-                <img src="' . $this->urlPayment . '" style="width:60%;max-width:350px;">
-            </div>
-            <p style="font-size:14px;text-align:center;">
-                <i>Pesan ini dikirim otomatis oleh system aplikasi KassandraWiFi</i>
-                <br>
-                <img src="' . $this->urlWifi . '" style="max-width:150px;">
-                <br><b>~ wifi@kassandra.my.id ~</b>
-            </p>
-        </div>';
+        $warnaBackground = '#f1f5f9';
+        $warnaCard = '#ffffff';
+        $warnaHeader = '#0f172a';
+        $warnaAksen = '#2563eb';
+        $warnaTeks = '#334155';
+        $warnaFooter = '#64748b';
+        $fontFamily = 'Arial,Helvetica,sans-serif';
+        $gambarWifi = htmlspecialchars((string) $this->urlWifi, ENT_QUOTES, 'UTF-8');
+        $urlLogin = htmlspecialchars((string) $this->urlLogin, ENT_QUOTES, 'UTF-8');
+        return '<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Kassandra WiFi</title>
+</head>
+<body style="margin:0;padding:0;background:' . $warnaBackground . ';font-family:' . $fontFamily . ';color:' . $warnaTeks . ';">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:' . $warnaBackground . ';">
+<tr>
+<td align="center" style="padding:35px 15px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:100%;max-width:600px;background:' . $warnaCard . ';border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;">
+<tr>
+<td style="padding:28px 30px;background:' . $warnaHeader . ';border-bottom:4px solid ' . $warnaAksen . ';color:#ffffff;font-size:22px;font-weight:bold;letter-spacing:1px;">
+KASSANDRA WIFI
+</td>
+</tr>
+<tr>
+<td style="padding:35px 30px;background:' . $warnaCard . ';color:' . $warnaTeks . ';font-size:15px;line-height:1.8;word-wrap:break-word;">
+' . $isi . '
+<p style="text-align:center;margin:25px 0 10px;">
+<a href="' . $urlLogin . '" target="_blank" style="display:inline-block;color:#ffffff;background-color:' . $warnaAksen . ';border-radius:8px;padding:12px 24px;text-decoration:none;font-weight:bold;">Login Aplikasi KassandraWiFi</a>
+</p>
+</td>
+</tr>
+<tr>
+<td style="padding:25px 30px;background:#f8fafc;border-top:1px solid #e2e8f0;text-align:center;">
+<div style="color:' . $warnaFooter . ';font-size:12px;line-height:1.7;">
+Pesan ini dikirim otomatis oleh sistem aplikasi KassandraWiFi.<br>
+Mohon tidak membalas email ini secara langsung.
+</div>
+<div style="margin-top:15px;color:' . $warnaAksen . ';font-size:14px;font-weight:bold;">
+<a href="mailto:wifi@kassandra.my.id" style="color:' . $warnaAksen . ';text-decoration:none;">wifi@kassandra.my.id</a>
+</div>
+<img src="' . $gambarWifi . '" alt="Kassandra WiFi" width="100" style="display:block;width:100px;max-width:100px;height:auto;margin:15px auto;">
+<div style="margin-top:10px;color:#94a3b8;font-size:11px;">&copy; Kassandra WiFi</div>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>';
     }
 
     private function kirimEmail(string $emailTujuan, string $namaTujuan, string $subject, string $body): bool
@@ -341,7 +365,7 @@ class Pelanggan extends BaseController
         $alamat = $this->escapeHtml($data['alamat']);
         $noHp = $this->escapeHtml($data['no_hp']);
         $email = $this->escapeHtml($data['email']);
-        $paket = $this->escapeHtml($data['paket'] ?? $data['id_paket']);
+        $paket = $this->escapeHtml($data['id_paket']);
         $status = $this->escapeHtml($data['status_plg']);
 
         $isi = '
@@ -432,134 +456,6 @@ class Pelanggan extends BaseController
         } catch (Throwable $e) {
             log_message('error', '[Pelanggan::kirimTelegram] ' . $e->getMessage());
             return false;
-        }
-    }
-
-    private function kirimTelegramLokasi(array $data, string $latitude, string $longitude): bool
-    {
-        $filePeta = null;
-        try {
-            if ($this->telegramBotTokenMaps === '' || $this->telegramChatIDMaps === '') {
-                log_message('error', '[Pelanggan::kirimTelegramLokasi] Token bot atau Chat ID Telegram Maps kosong.');
-                return false;
-            }
-
-            // API key Static Maps hanya berupa key. Buang query tambahan jika terlanjur tersimpan.
-            $apiKey = trim(explode('&', $this->googleMapsApiKey)[0]);
-            if ($apiKey === '' || strpos($apiKey, 'ISI_GOOGLE_MAPS_API_KEY') !== false) {
-                log_message('error', '[Pelanggan::kirimTelegramLokasi] Google Maps Static API key belum valid/diisi.');
-                return false;
-            }
-
-            if (!is_numeric($latitude) || !is_numeric($longitude) ||
-                (float) $latitude < -90 || (float) $latitude > 90 ||
-                (float) $longitude < -180 || (float) $longitude > 180) {
-                log_message('error', '[Pelanggan::kirimTelegramLokasi] Koordinat tidak valid.');
-                return false;
-            }
-
-            $mapsImageUrl = 'https://maps.googleapis.com/maps/api/staticmap?' . http_build_query([
-                'center' => $latitude . ',' . $longitude,
-                'zoom' => 16,
-                'size' => '600x300',
-                'maptype' => 'roadmap',
-                'markers' => 'color:red|label:L|' . $latitude . ',' . $longitude,
-                'key' => $apiKey
-            ]);
-
-            // Download image dari Google terlebih dahulu; Telegram menerima file gambar,
-            // bukan URL Google yang harus diunduh ulang oleh server Telegram.
-            $chMaps = curl_init($mapsImageUrl);
-            curl_setopt_array($chMaps, [
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_MAXREDIRS => 3,
-                CURLOPT_CONNECTTIMEOUT => 15,
-                CURLOPT_TIMEOUT => 35,
-                CURLOPT_SSL_VERIFYPEER => true,
-                CURLOPT_SSL_VERIFYHOST => 2,
-                CURLOPT_USERAGENT => 'CI4-KassandraWiFi/1.0'
-            ]);
-            $imageBytes = curl_exec($chMaps);
-            $mapsCurlError = curl_error($chMaps);
-            $mapsHttpCode = (int) curl_getinfo($chMaps, CURLINFO_HTTP_CODE);
-            $mapsContentType = (string) curl_getinfo($chMaps, CURLINFO_CONTENT_TYPE);
-            curl_close($chMaps);
-
-            if ($imageBytes === false || $mapsCurlError !== '') {
-                log_message('error', '[Pelanggan::kirimTelegramLokasi] Google Static Maps cURL error: ' . $mapsCurlError);
-                return false;
-            }
-
-            if ($mapsHttpCode !== 200 || stripos($mapsContentType, 'image/') !== 0 || strlen($imageBytes) < 1000) {
-                // Hindari mencatat URL lengkap karena URL berisi API key.
-                log_message('error', '[Pelanggan::kirimTelegramLokasi] Google Static Maps gagal. HTTP=' .
-                    $mapsHttpCode . ', Content-Type=' . $mapsContentType . ', Bytes=' . strlen($imageBytes) .
-                    ', Response=' . substr(strip_tags((string) $imageBytes), 0, 500));
-                return false;
-            }
-
-            $filePeta = tempnam(sys_get_temp_dir(), 'kassandra_maps_');
-            if ($filePeta === false || file_put_contents($filePeta, $imageBytes) === false) {
-                log_message('error', '[Pelanggan::kirimTelegramLokasi] Gagal membuat file sementara gambar peta.');
-                return false;
-            }
-            unset($imageBytes);
-
-            $tanggalWaktu = (new \DateTimeImmutable('now', new \DateTimeZone('Asia/Jakarta')))
-                ->format('d F Y / H:i:s');
-
-            $pesan = "Pelanggan memperbarui lokasi Maps:\n";
-            $pesan .= 'Tanggal / Waktu (WIB): ' . $tanggalWaktu . "\n";
-            $pesan .= 'ID Pelanggan: ' . ($data['id_pelanggan'] ?? '-') . "\n";
-            $pesan .= 'Nama: ' . ($data['nama'] ?? '-') . "\n";
-            $pesan .= 'Alamat: ' . ($data['alamat'] ?? '-') . "\n";
-            $pesan .= 'Latitude: ' . $latitude . "\n";
-            $pesan .= 'Longitude: ' . $longitude;
-
-            $telegramUrl = 'https://api.telegram.org/bot' . $this->telegramBotTokenMaps . '/sendPhoto';
-            $chTelegram = curl_init($telegramUrl);
-            curl_setopt_array($chTelegram, [
-                CURLOPT_POST => true,
-                CURLOPT_POSTFIELDS => [
-                    'chat_id' => $this->telegramChatIDMaps,
-                    'photo' => new \CURLFile($filePeta, 'image/png', 'lokasi-pelanggan.png'),
-                    'caption' => $pesan
-                ],
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_CONNECTTIMEOUT => 15,
-                CURLOPT_TIMEOUT => 45,
-                CURLOPT_SSL_VERIFYPEER => true,
-                CURLOPT_SSL_VERIFYHOST => 2
-            ]);
-
-            $telegramResult = curl_exec($chTelegram);
-            $telegramCurlError = curl_error($chTelegram);
-            $telegramHttpCode = (int) curl_getinfo($chTelegram, CURLINFO_HTTP_CODE);
-            curl_close($chTelegram);
-
-            if ($telegramResult === false || $telegramCurlError !== '') {
-                log_message('error', '[Pelanggan::kirimTelegramLokasi] Telegram cURL error: ' . $telegramCurlError);
-                return false;
-            }
-
-            $telegramResponse = json_decode((string) $telegramResult, true);
-            if ($telegramHttpCode !== 200 || !is_array($telegramResponse) || empty($telegramResponse['ok'])) {
-                log_message('error', '[Pelanggan::kirimTelegramLokasi] Telegram sendPhoto gagal. HTTP=' .
-                    $telegramHttpCode . ', Response=' . substr((string) $telegramResult, 0, 1000));
-                return false;
-            }
-
-            log_message('info', '[Pelanggan::kirimTelegramLokasi] Foto peta berhasil dikirim ke Telegram. ID=' .
-                ($data['id_pelanggan'] ?? '-'));
-            return true;
-        } catch (Throwable $e) {
-            log_message('error', '[Pelanggan::kirimTelegramLokasi] Exception: ' . $e->getMessage());
-            return false;
-        } finally {
-            if ($filePeta !== null && is_file($filePeta)) {
-                @unlink($filePeta);
-            }
         }
     }
 
@@ -673,7 +569,7 @@ class Pelanggan extends BaseController
 
                 // Telegram pemberitahuan perubahan data pelanggan.
                 $pesan = "Update Data Pelanggan:\n";
-                $pesan .= 'Tanggal / Waktu: ' . date('d F Y / H:i:s', time()) . "\n\n";
+                $pesan .= 'Tanggal / Waktu: ' . date('d F Y / H:i:s') . "\n\n";
                 $pesan .= 'ID Pelanggan: ' . $id . "\n";
                 $pesan .= 'Nama: ' . $detail['nama'] . "\n";
                 $pesan .= 'Alamat: ' . $detail['alamat'] . "\n";
@@ -755,14 +651,7 @@ class Pelanggan extends BaseController
             $detail['latitude'] = $latitude;
             $detail['longitude'] = $longitude;
 
-            // Kirim foto peta ke Telegram setelah update DB sukses.
-            $telegramMapsTerkirim = $this->kirimTelegramLokasi($detail, $latitude, $longitude);
-
-            return $this->json(true, $telegramMapsTerkirim
-                ? 'Maps pelanggan berhasil diperbarui dan peta berhasil dikirim ke Telegram.'
-                : 'Maps pelanggan berhasil diperbarui, tetapi Telegram gagal mengirim peta. Periksa log CI4.',
-                ['telegram_maps_terkirim' => $telegramMapsTerkirim]
-            );
+            return $this->json(true, 'Maps pelanggan berhasil diperbarui.');
         } catch (Throwable $e) {
             if ($db !== null && $db->transStatus() !== false) {
                 $db->transRollback();
@@ -838,6 +727,49 @@ class Pelanggan extends BaseController
     public function api_ubah_password($id = null)
     {
         return $this->apiUbahPassword($id);
+    }
+
+    /**
+     * Update catatan pelanggan secara terpisah dari form tambah/edit.
+     * Route: PATCH /home/api/v1/pelanggan/(:segment)/catatan
+     * Payload JSON/form: { "catatan": "<p>Catatan HTML CKEditor</p>" }
+     */
+    public function apiUbahCatatan($id = null)
+    {
+        try {
+            $id = trim((string) $id);
+            if ($id === '') {
+                return $this->json(false, 'ID pelanggan tidak valid.', [], 400);
+            }
+
+            $pelanggan = $this->Pelanggan_m->detailPelanggan($id);
+            if (!$pelanggan) {
+                return $this->json(false, 'Data pelanggan tidak ditemukan.', [], 404);
+            }
+
+            $payload = $this->dataPermintaan();
+            if (!array_key_exists('catatan', $payload) || !is_string($payload['catatan'])) {
+                return $this->json(false, 'Field catatan wajib dikirim dalam format teks/HTML.', [], 422);
+            }
+
+            $catatan = trim($payload['catatan']);
+            // Kolom MySQL TEXT memiliki batas 65.535 byte; sisakan ruang agar aman.
+            if (strlen($catatan) > 60000) {
+                return $this->json(false, 'Catatan terlalu panjang. Maksimal 60.000 byte.', [], 422);
+            }
+
+            if (!$this->Pelanggan_m->ubahCatatanPelanggan($id, $catatan)) {
+                return $this->json(false, 'Catatan pelanggan gagal disimpan.', [], 500);
+            }
+
+            return $this->json(true, 'Catatan pelanggan berhasil disimpan.', [
+                'id_pelanggan' => $id,
+                'catatan' => $catatan
+            ]);
+        } catch (Throwable $e) {
+            log_message('error', '[Pelanggan::apiUbahCatatan] ID=' . (string) $id . ' | ' . $e->getMessage());
+            return $this->json(false, 'Terjadi kesalahan saat menyimpan catatan pelanggan.', [], 500);
+        }
     }
 
     public function apiHapus($id = null)

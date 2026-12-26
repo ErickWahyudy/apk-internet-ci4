@@ -46,8 +46,8 @@
             <div class="page-content">
                 <div class="container-fluid">
                     <?= view('/partials/page-title', [
-                    'pagetitle' => 'Internet',
-                    'title' => 'Dashboard Administrator'
+                    'pagetitle' => 'Administrator',
+                    'title' => 'Dashboard'
                 ]) ?>
                     <div class="row mb-4">
                         <div class="col-12">

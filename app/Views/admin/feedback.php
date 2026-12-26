@@ -81,7 +81,7 @@
         <div class="main-content">
             <div class="page-content">
                 <div class="container-fluid">
-                    <?php echo view('/partials/page-title', ['pagetitle' => 'Internet', 'title' => 'Data Feedback']); ?>
+                    <?php echo view('/partials/page-title', ['pagetitle' => 'Administrator', 'title' => 'Data Feedback']); ?>
                     <div class="card feedback-card">
                         <div class="card-header">
                             <h5 class="card-title mb-0">Manajemen Feedback Internet</h5>

@@ -25,6 +25,82 @@
     .swal2-container {
         z-index: 20000 !important
     }
+
+    .tox {
+        width: 100% !important;
+        margin-bottom: 15px
+    }
+
+    .email-compose label {
+        font-weight: 500
+    }
+
+    .email-toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 2147483647;
+        width: min(380px, calc(100vw - 30px));
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        pointer-events: none
+    }
+
+    .email-toast {
+        pointer-events: auto;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 8px;
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+        font-family: inherit;
+        animation: emailToastIn .25s ease-out
+    }
+
+    .email-toast.success {
+        background: #0ab39c
+    }
+
+    .email-toast.error {
+        background: #f06548
+    }
+
+    .email-toast .email-toast-icon {
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.2
+    }
+
+    .email-toast .email-toast-message {
+        flex: 1;
+        font-size: 14px;
+        line-height: 1.45
+    }
+
+    .email-toast .email-toast-close {
+        border: 0;
+        background: transparent;
+        color: #fff;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0 0 0 5px
+    }
+
+    @keyframes emailToastIn {
+        from {
+            opacity: 0;
+            transform: translateX(20px)
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0)
+        }
+    }
     </style>
 </head>
 
@@ -34,7 +110,7 @@
         <div class="main-content">
             <div class="page-content">
                 <div class="container-fluid">
-                    <?php echo view('/partials/page-title', ['pagetitle' => 'Internet', 'title' => 'Email']); ?>
+                    <?php echo view('/partials/page-title', ['pagetitle' => 'Administrator', 'title' => 'Email']); ?>
                     <?php
                 $aksi = $aksi ?? 'kirimemail_plg';
                 $pelanggan = $pelanggan ?? [];
@@ -48,20 +124,20 @@
                         <div class="col-xl-3 col-lg-4">
                             <div class="card">
                                 <div class="card-body">
-                                    <a href="<?= base_url('/admin/home') ?>" class="btn btn-primary w-100 mb-3">
+                                    <a href="<?= base_url('admin-home') ?>" class="btn btn-primary w-100 mb-3">
                                         <i class="ri-home-line me-1"></i> Back to Home
                                     </a>
                                     <h5 class="card-title mb-3">Folders</h5>
                                     <div class="list-group email-sidebar">
-                                        <a href="<?= base_url('internet/admin/email/kirimemail_plg') ?>"
+                                        <a href="<?= base_url('admin-email-kirimemail_plg') ?>"
                                             class="list-group-item <?= $aksi === 'kirimemail_plg' ? 'active' : '' ?>">
                                             <i class="ri-inbox-line"></i> Kirim email pelanggan
                                         </a>
-                                        <a href="<?= base_url('internet/admin/email/kirimemail_semua/E001') ?>"
+                                        <a href="<?= base_url('admin-email-kirimemail_semua/E001') ?>"
                                             class="list-group-item <?= $aksi === 'kirimemail_semua' ? 'active' : '' ?>">
                                             <i class="ri-mail-line"></i> Kirim email semua plg
                                         </a>
-                                        <a href="<?= base_url('internet/admin/email/kirimemail_umum') ?>"
+                                        <a href="<?= base_url('admin-email-kirimemail_umum') ?>"
                                             class="list-group-item <?= $aksi === 'kirimemail_umum' ? 'active' : '' ?>">
                                             <i class="ri-file-text-line"></i> Kirim email umum
                                         </a>
@@ -94,7 +170,7 @@
                                             </select>
                                             <label class="form-label" for="nama_pengirim">Nama Pengirim</label>
                                             <input type="text" class="form-control" id="nama_pengirim"
-                                                name="nama_pengirim" value="KASSANDRA WIFI" autocomplete="off" required>
+                                                name="nama_pengirim" value="<?= esc($nama_pengirim) ?>" required>
                                             <label class="form-label" for="email_penerima">Email Penerima</label>
                                             <select name="email_penerima" id="email_penerima" class="form-select"
                                                 required>
@@ -106,13 +182,13 @@
                                             </select>
                                             <label class="form-label" for="subject">Subject</label>
                                             <input type="text" class="form-control" id="subject" name="subject"
-                                                autocomplete="off" placeholder="Subject :" required>
+                                                placeholder="Subject :" required>
                                             <label class="form-label" for="isi_pesan">Isi Pesan</label>
-                                            <textarea class="form-control ckeditor" id="isi_pesan" name="isi_pesan"
-                                                autocomplete="off" required></textarea>
+                                            <textarea class="form-control" id="isi_pesan" name="isi_pesan"
+                                                required></textarea>
                                             <label class="form-label" for="ttd">Tanda Tangan</label>
                                             <input type="text" class="form-control" id="ttd" name="ttd"
-                                                autocomplete="off" value="wifi@kassandra.my.id" required>
+                                                value="<?= esc($tanda_tangan) ?>" required>
                                             <div class="text-end mt-3">
                                                 <button type="submit" class="btn btn-primary" id="btnSendPelanggan">
                                                     <i class="ri-mail-send-line me-1"></i> Send
@@ -134,18 +210,16 @@
                                             </select>
                                             <label class="form-label" for="nama_pengirim">Nama Pengirim</label>
                                             <input type="text" class="form-control" id="nama_pengirim"
-                                                name="nama_pengirim" value="KASSANDRA WIFI" autocomplete="off" required>
+                                                name="nama_pengirim" value="<?= esc($nama_pengirim) ?>" required>
                                             <label class="form-label" for="subject">Subject</label>
                                             <input type="text" class="form-control" id="subject" name="subject"
-                                                value="<?= esc($subject) ?>" autocomplete="off" placeholder="Subject :"
-                                                required>
+                                                value="<?= esc($subject) ?>" required>
                                             <label class="form-label" for="isi_pesan">Isi Pesan</label>
-                                            <textarea class="form-control ckeditor" id="isi_pesan" name="isi_pesan"
-                                                autocomplete="off" required><?= esc($isi_pesan) ?></textarea>
+                                            <textarea class="form-control" id="isi_pesan" name="isi_pesan"
+                                                required><?= esc($isi_pesan) ?></textarea>
                                             <label class="form-label" for="tanda_tangan">Tanda Tangan</label>
                                             <input type="text" class="form-control" id="tanda_tangan"
-                                                name="tanda_tangan" autocomplete="off" value="<?= esc($tanda_tangan) ?>"
-                                                required>
+                                                name="tanda_tangan" value="<?= esc($tanda_tangan) ?>" required>
                                             <div class="text-end mt-3">
                                                 <button type="submit" class="btn btn-success" id="btnSimpanTemplate">
                                                     <i class="ri-save-line me-1"></i> Simpan pesan
@@ -167,20 +241,19 @@
                                             </select>
                                             <label class="form-label" for="nama_pengirim">Nama Pengirim</label>
                                             <input type="text" class="form-control" id="nama_pengirim"
-                                                name="nama_pengirim" value="KASSANDRA WIFI" autocomplete="off" required>
+                                                name="nama_pengirim" value="<?= esc($nama_pengirim) ?>" required>
                                             <label class="form-label" for="email_penerima">Email Penerima</label>
                                             <input type="email" class="form-control" id="email_penerima"
-                                                name="email_penerima" autocomplete="off" placeholder="Email penerima :"
-                                                required>
+                                                name="email_penerima" placeholder="Email penerima :" required>
                                             <label class="form-label" for="subject">Subject</label>
                                             <input type="text" class="form-control" id="subject" name="subject"
-                                                autocomplete="off" placeholder="Subject :" required>
+                                                placeholder="Subject :" required>
                                             <label class="form-label" for="isi_pesan">Isi Pesan</label>
-                                            <textarea class="form-control ckeditor" id="isi_pesan" name="isi_pesan"
-                                                autocomplete="off" required></textarea>
+                                            <textarea class="form-control" id="isi_pesan" name="isi_pesan"
+                                                required></textarea>
                                             <label class="form-label" for="ttd">Tanda Tangan</label>
                                             <input type="text" class="form-control" id="ttd" name="ttd"
-                                                autocomplete="off" value="wifi@kassandra.my.id" required>
+                                                value="<?= esc($tanda_tangan) ?>" required>
                                             <div class="text-end mt-3">
                                                 <button type="submit" class="btn btn-primary" id="btnSendUmum">
                                                     <i class="ri-mail-send-line me-1"></i> Send
@@ -200,7 +273,7 @@
     </div>
     <?= $this->include('/partials/customizer') ?>
     <?= $this->include('/partials/vendor-scripts') ?>
-    <script src="<?= base_url('themes/kassandra-wifi/ckeditor/ckeditor.js') ?>"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/40.2.0/classic/ckeditor.js"></script>
     <script src="<?= base_url('assets/libs/sweetalert2/sweetalert2.min.js') ?>"></script>
     <script src="<?= base_url('assets/js/app.js') ?>"></script>
     <script>
@@ -209,35 +282,77 @@
         const aksi = <?= json_encode($aksi) ?>;
         const API = <?= json_encode(rtrim(base_url('home/api/v1/email'),'/')) ?>;
         const E001 = <?= json_encode(base_url('home/api/v1/email/E001')) ?>;
+        const textarea = document.getElementById('isi_pesan');
+        let editor = null;
+        if (textarea && window.ClassicEditor) {
+            ClassicEditor.create(textarea, {
+                toolbar: [
+                    'undo', 'redo', '|', 'heading', '|', 'bold', 'italic', '|',
+                    'link', '|', 'bulletedList', 'numberedList', '|', 'blockQuote'
+                ]
+            }).then(function(instance) {
+                editor = instance;
+                textarea.removeAttribute('required');
+            }).catch(function(error) {
+                console.error('CKEditor gagal diinisialisasi:', error);
+                toast('error', 'CKEditor gagal dimuat. Periksa koneksi CDN dan console browser.');
+            });
+        } else if (textarea) {
+            console.error('CKEditor tidak ditemukan. Pastikan CDN CKEditor 5 berhasil dimuat.');
+        }
 
         function toast(icon, title) {
-            Swal.fire({
-                toast: true,
-                position: 'top-end',
-                icon: icon,
-                title: title,
-                showConfirmButton: false,
-                timer: 3000,
-                timerProgressBar: true
+            const message = title || (icon === 'success' ? 'Proses berhasil.' : 'Permintaan gagal diproses.');
+            let container = document.getElementById('emailToastContainer');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'emailToastContainer';
+                container.className = 'email-toast-container';
+                container.setAttribute('aria-live', 'polite');
+                container.setAttribute('aria-atomic', 'false');
+                document.body.appendChild(container);
+            }
+            const item = document.createElement('div');
+            item.className = 'email-toast ' + (icon === 'success' ? 'success' : 'error');
+            const symbol = document.createElement('span');
+            symbol.className = 'email-toast-icon';
+            symbol.textContent = icon === 'success' ? '\u2713' : '\u2716';
+            const text = document.createElement('div');
+            text.className = 'email-toast-message';
+            text.textContent = message;
+            const close = document.createElement('button');
+            close.type = 'button';
+            close.className = 'email-toast-close';
+            close.setAttribute('aria-label', 'Tutup notifikasi');
+            close.textContent = '\u00d7';
+            close.addEventListener('click', function() {
+                item.remove();
             });
+            item.appendChild(symbol);
+            item.appendChild(text);
+            item.appendChild(close);
+            container.appendChild(item);
+            window.setTimeout(function() {
+                if (item.isConnected) item.remove();
+                if (container.isConnected && container.childElementCount === 0) container.remove();
+            }, 5000);
         }
 
         function errorAlert(message) {
-            Swal.fire({
-                icon: 'error',
-                title: 'Gagal',
-                text: message || 'Permintaan gagal diproses.'
-            });
+            toast('error', message || 'Permintaan gagal diproses.');
         }
         async function requestApi(url, method, data) {
-            const response = await fetch(url, {
+            const options = {
                 method: method,
                 headers: {
                     'Accept': 'application/json',
                     'Content-Type': 'application/json'
-                },
-                body: data === undefined ? undefined : JSON.stringify(data)
-            });
+                }
+            };
+            if (data !== undefined) {
+                options.body = JSON.stringify(data);
+            }
+            const response = await fetch(url, options);
             const text = await response.text();
             let result;
             try {
@@ -252,14 +367,28 @@
         }
 
         function getIsiPesan() {
-            if (window.CKEDITOR && CKEDITOR.instances.isi_pesan) {
-                return CKEDITOR.instances.isi_pesan.getData();
-            }
-            const textarea = document.getElementById('isi_pesan');
-            return textarea ? textarea.value : '';
+            return editor ? editor.getData() : (textarea ? textarea.value : '');
         }
-        if (window.CKEDITOR && document.getElementById('isi_pesan')) {
-            CKEDITOR.replace('isi_pesan');
+
+        function validasiIsiPesan() {
+            const isi = getIsiPesan().replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
+            if (!isi) {
+                toast('warning', 'Isi pesan wajib diisi.');
+                if (editor) {
+                    editor.editing.view.focus();
+                } else if (textarea) {
+                    textarea.focus();
+                }
+                return false;
+            }
+            return true;
+        }
+
+        function resetForm(form) {
+            form.reset();
+            if (editor) {
+                editor.setData('');
+            }
         }
         const formPelanggan = document.getElementById('formEmailPelanggan');
         if (formPelanggan) {
@@ -277,11 +406,8 @@
                 button.disabled = true;
                 try {
                     const result = await requestApi(API + '/kirim-pelanggan', 'POST', data);
-                    toast('success', result.message);
-                    formPelanggan.reset();
-                    if (window.CKEDITOR && CKEDITOR.instances.isi_pesan) {
-                        CKEDITOR.instances.isi_pesan.setData('');
-                    }
+                    toast('success', result.message || 'Permintaan berhasil diproses.');
+                    resetForm(formPelanggan);
                 } catch (error) {
                     errorAlert(error.message);
                 } finally {
@@ -305,11 +431,8 @@
                 button.disabled = true;
                 try {
                     const result = await requestApi(API + '/kirim-umum', 'POST', data);
-                    toast('success', result.message);
-                    formUmum.reset();
-                    if (window.CKEDITOR && CKEDITOR.instances.isi_pesan) {
-                        CKEDITOR.instances.isi_pesan.setData('');
-                    }
+                    toast('success', result.message || 'Permintaan berhasil diproses.');
+                    resetForm(formUmum);
                 } catch (error) {
                     errorAlert(error.message);
                 } finally {
@@ -332,7 +455,7 @@
                 button.disabled = true;
                 try {
                     const result = await requestApi(E001, 'PUT', data);
-                    toast('success', result.message);
+                    toast('success', result.message || 'Permintaan berhasil diproses.');
                 } catch (error) {
                     errorAlert(error.message);
                 } finally {
@@ -356,7 +479,7 @@
                     btnKirimSemua.disabled = true;
                     try {
                         const result = await requestApi(API + '/E001/kirim-semua', 'POST', {});
-                        toast('success', result.message);
+                        toast('success', result.message || 'Permintaan berhasil diproses.');
                     } catch (error) {
                         errorAlert(error.message);
                     } finally {

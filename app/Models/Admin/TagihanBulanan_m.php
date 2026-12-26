@@ -40,6 +40,7 @@ class TagihanBulanan_m extends Model
             ->orderBy('t.id_pelanggan', 'ASC')
             ->orderBy('t.tahun', 'ASC')
             ->orderBy('t.bulan', 'ASC')
+            ->orderBy('t.id_tagihan', 'ASC')
             ->get()
             ->getResultArray();
 
@@ -47,6 +48,7 @@ class TagihanBulanan_m extends Model
 
         foreach ($rows as $row) {
             $id = (string) $row['id_pelanggan'];
+            $uuid = trim((string) ($row['uuid'] ?? ''));
 
             if (!isset($hasil[$id])) {
                 $hasil[$id] = [
@@ -62,14 +64,20 @@ class TagihanBulanan_m extends Model
                     'bulan_belum' => [],
                     'detail_tagihan' => [],
                     'id_tagihan_terlama' => $row['id_tagihan'],
-                    'uuid_terlama' => $row['uuid'] ?? ''
+                    'uuid_terlama' => ''
                 ];
             }
 
             $hasil[$id]['jumlah_bulan']++;
             $hasil[$id]['total_tagihan'] += (float) $row['tagihan'];
 
+            if ($hasil[$id]['uuid_terlama'] === '' && $uuid !== '') {
+                $hasil[$id]['uuid_terlama'] = $uuid;
+            }
+
             $namaBulan = $this->namaBulan((int) $row['bulan']);
+
+            $row['uuid'] = $uuid;
 
             $hasil[$id]['bulan_belum'][] = [
                 'id_tagihan' => $row['id_tagihan'],
@@ -78,7 +86,7 @@ class TagihanBulanan_m extends Model
                 'nama_bulan' => $namaBulan,
                 'label' => $namaBulan . ' ' . $row['tahun'],
                 'tagihan' => (float) $row['tagihan'],
-                'uuid' => $row['uuid'] ?? '',
+                'uuid' => $uuid,
                 'status' => $row['status']
             ];
 

@@ -108,14 +108,24 @@
                                             Pelanggan</button>
                                         <button class="btn btn-light btn-sm" id="btnReload"><i
                                                 class="mdi mdi-refresh me-1"></i> Refresh</button>
-                                        <div class="ms-auto"><button class="btn btn-secondary btn-sm"
-                                                onclick="history.back()"><i class="mdi mdi-arrow-left me-1"></i>
-                                                Kembali</button></div>
+                                        <a href="https://docs.google.com/spreadsheets/d/1y0-1HHY3ZVqvulj2Hgg42wN-VkUeCjygwx6EJvDQBFM"
+                                            title="Tambah Data" class="btn btn-success" target="blank">
+                                            <i class="glyphicon glyphicon"></i> DATA GOOGLESHEET</a>
                                     </div>
                                     <div id="loading-spinner">
                                         <div class="spinner-border text-primary" style="width:3rem;height:3rem"
                                             role="status"></div>
                                         <div class="mt-2">Memuat data pelanggan...</div>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+                                        <label for="filter_status_pelanggan" class="form-label mb-0">Filter
+                                            Status:</label>
+                                        <select id="filter_status_pelanggan" class="form-select form-select-sm"
+                                            style="max-width:180px">
+                                            <option value="Aktif" selected>Aktif</option>
+                                            <option value="Disable">Disable</option>
+                                            <option value="">Semua Status</option>
+                                        </select>
                                     </div>
                                     <div class="table-responsive">
                                         <table id="pelanggan_table"
@@ -357,6 +367,26 @@
                                                         <td id="detail_tanggal"></td>
                                                     </tr>
                                                     <tr>
+                                                        <td class="pelanggan-detail-label">Catatan</td>
+                                                        <td>
+                                                            <div id="detail_catatan_view" class="mb-2"></div><textarea
+                                                                id="detail_catatan_editor" class="form-control" rows="5"
+                                                                style="display:none"></textarea>
+                                                            <div class="d-flex gap-2 mt-2"><button type="button"
+                                                                    class="btn btn-warning btn-sm"
+                                                                    id="btnEditCatatan"><i
+                                                                        class="mdi mdi-pencil me-1"></i>Edit
+                                                                    Catatan</button><button type="button"
+                                                                    class="btn btn-primary btn-sm" id="btnSimpanCatatan"
+                                                                    style="display:none"><i
+                                                                        class="mdi mdi-content-save me-1"></i>Simpan
+                                                                    Catatan</button><button type="button"
+                                                                    class="btn btn-secondary btn-sm"
+                                                                    id="btnBatalCatatan"
+                                                                    style="display:none">Batal</button></div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
                                                         <td class="pelanggan-detail-label">Latitude</td>
                                                         <td id="detail_latitude"></td>
                                                     </tr>
@@ -388,6 +418,8 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
     <script>
     let addMap = null,
         editMap = null,
@@ -530,7 +562,23 @@
             editModal = document.getElementById("editModal"),
             detailModal = document.getElementById("detailModal");
         let dt = null,
-            paketData = [];
+            paketData = [],
+            detailCatatanEditor = null,
+            detailPelangganId = null,
+            detailCatatanOriginal = "";
+        async function initDetailCatatanEditor() {
+            if (!window.ClassicEditor) throw new Error("CKEditor belum berhasil dimuat.");
+            if (!detailCatatanEditor) detailCatatanEditor = await ClassicEditor.create(document
+                .getElementById("detail_catatan_editor"));
+        }
+
+        function setModeCatatan(editMode) {
+            document.getElementById("detail_catatan_view").style.display = editMode ? "none" : "block";
+            document.getElementById("detail_catatan_editor").style.display = editMode ? "block" : "none";
+            document.getElementById("btnEditCatatan").style.display = editMode ? "none" : "inline-block";
+            document.getElementById("btnSimpanCatatan").style.display = editMode ? "inline-block" : "none";
+            document.getElementById("btnBatalCatatan").style.display = editMode ? "inline-block" : "none";
+        }
         const showLoading = v => loading.style.display = v ? "block" : "none";
         const safeText = (v, f = "-") => v === null || v === undefined || v === "" ? f : String(v);
         const escapeHtml = v => String(v ?? "").replace(/[&<>"']/g, c => ({
@@ -629,6 +677,11 @@
                     }
                 }
             });
+            const filterStatus = document.getElementById("filter_status_pelanggan");
+            if (filterStatus) {
+                dt.column(7).search(filterStatus.value ? "^" + filterStatus.value + "$" : "", true, false)
+                    .draw();
+            }
         }
         async function loadTableData() {
             showLoading(true);
@@ -638,6 +691,13 @@
                     .message || "Gagal memuat data.");
                 const data = response.data || {};
                 const rows = normalizeArray(data.pelanggan ?? data.rows ?? data);
+                rows.sort((a, b) => {
+                    const statusA = String(a.status_plg ?? "Disable").trim().toLowerCase();
+                    const statusB = String(b.status_plg ?? "Disable").trim().toLowerCase();
+                    const aktifA = statusA === "aktif" ? 0 : 1;
+                    const aktifB = statusB === "aktif" ? 0 : 1;
+                    return aktifA - aktifB;
+                });
                 paketData = normalizeArray(data.paket);
                 renderPaketOptions();
                 renderTable(rows);
@@ -677,6 +737,14 @@
                 document.getElementById("detail_status").textContent = safeText(p.status_plg);
                 document.getElementById("detail_tanggal").textContent = formatTanggal(p
                     .terdaftar_mulai);
+                detailPelangganId = p.id_pelanggan;
+                detailCatatanOriginal = p.catatan || "";
+                document.getElementById("detail_catatan_view").innerHTML = window.DOMPurify ? DOMPurify
+                    .sanitize(detailCatatanOriginal) : escapeHtml(detailCatatanOriginal).replace(/\n/g,
+                        "<br>");
+                setModeCatatan(false);
+                await initDetailCatatanEditor();
+                detailCatatanEditor.setData(detailCatatanOriginal);
                 document.getElementById("detail_latitude").textContent = safeText(p.latitude);
                 document.getElementById("detail_longitude").textContent = safeText(p.longitude);
                 document.getElementById("detailLoading").style.display = "none";
@@ -825,10 +893,50 @@
                 Swal.fire("Gagal Menghapus", e.message, "error");
             }
         };
+        document.getElementById("btnEditCatatan").addEventListener("click", async () => {
+            try {
+                await initDetailCatatanEditor();
+                detailCatatanEditor.setData(detailCatatanOriginal);
+                setModeCatatan(true);
+            } catch (e) {
+                Swal.fire("Editor Catatan", e.message, "error");
+            }
+        });
+        document.getElementById("btnBatalCatatan").addEventListener("click", () => {
+            if (detailCatatanEditor) detailCatatanEditor.setData(detailCatatanOriginal);
+            setModeCatatan(false);
+        });
+        document.getElementById("btnSimpanCatatan").addEventListener("click", async () => {
+            if (!detailCatatanEditor || !detailPelangganId) return;
+            const btn = document.getElementById("btnSimpanCatatan");
+            btn.disabled = true;
+            try {
+                const catatan = detailCatatanEditor.getData();
+                const r = await request(API_LIST + "/" + encodeURIComponent(detailPelangganId) +
+                    "/catatan", "PATCH", {
+                        catatan
+                    });
+                if (r.status === false || r.status === "error") throw new Error(r.message ||
+                    "Gagal menyimpan catatan.");
+                detailCatatanOriginal = catatan;
+                document.getElementById("detail_catatan_view").innerHTML = window.DOMPurify ?
+                    DOMPurify.sanitize(catatan) : escapeHtml(catatan).replace(/\n/g, "<br>");
+                setModeCatatan(false);
+                toast("success", r.message || "Catatan pelanggan berhasil disimpan.");
+            } catch (e) {
+                Swal.fire("Gagal Menyimpan Catatan", e.message ||
+                    "Periksa endpoint API catatan pelanggan.", "error");
+            } finally {
+                btn.disabled = false;
+            }
+        });
         addModal.addEventListener("shown.bs.modal", () => setTimeout(() => initCustomerMap("add"), 300));
         editModal.addEventListener("shown.bs.modal", () => setTimeout(() => initCustomerMap("edit"), 300));
         detailModal.addEventListener("shown.bs.modal", () => setTimeout(refreshDetailMap, 300));
         document.getElementById("btnReload").addEventListener("click", loadTableData);
+        document.getElementById("filter_status_pelanggan").addEventListener("change", function() {
+            if (dt) dt.column(7).search(this.value ? "^" + this.value + "$" : "", true, false).draw();
+        });
         loadTableData();
     });
     </script>

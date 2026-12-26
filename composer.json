@@ -10,12 +10,11 @@
     "ext-json": "*",
     "ext-mbstring": "*",
     "firebase/php-jwt": "^7.3",
-    "google/apiclient": "^2.19",
-    "google/auth": "^1.55",
     "laminas/laminas-escaper": "^2.9",
     "phpmailer/phpmailer": "^7.5",
     "phpoffice/phpspreadsheet": "^1.30.6",
-    "psr/log": "^2.0 || ^3.0"
+    "psr/log": "^2.0 || ^3.0",
+    "tinymce/tinymce": "^8.12"
   },
   "require-dev": {
     "kint-php/kint": "^5.0.4",

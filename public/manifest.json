@@ -1,7 +1,7 @@
 {
-  "name": "APPS UMPO",
-  "short_name": "APPS UMPO",
-  "description": "Aplikasi SSO (Single Sign-On) Universitas Muhammadiyah Ponorogo - Sistem otentikasi terpusat untuk akses aplikasi kampus.",
+  "name": "Kassandra WiFi",
+  "short_name": "Kassandra",
+  "description": "Aplikasi Manajemen Tagihan Internet Kassandra WiFi untuk pengelolaan pelanggan, paket internet, tagihan, pembayaran, dan administrasi.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -9,12 +9,12 @@
   "background_color": "#ffffff",
   "icons": [
     {
-      "src": "/assets/icon/sso-192.png",
+      "src": "/assets/icon/kassandra-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/assets/icon/sso-512.png",
+      "src": "/assets/icon/kassandra-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

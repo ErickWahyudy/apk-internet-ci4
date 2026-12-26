@@ -122,7 +122,7 @@
         <div class="main-content">
             <div class="page-content">
                 <div class="container-fluid">
-                    <?php echo view('partials/page-title', ['pagetitle' => 'Internet', 'title' => 'Data Lunas Tagihan']); ?>
+                    <?php echo view('partials/page-title', ['pagetitle' => 'Administrator', 'title' => 'Data Lunas Tagihan']); ?>
                     <div class="card tagihan-lunas-card">
                         <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                             <div>
@@ -287,12 +287,14 @@
     </div>
 
     <?= $this->include('partials/vendor-scripts') ?>
+    <script src="<?= base_url('assets/js/app.js') ?>"></script>
     <script src="<?= base_url('assets/libs/sweetalert2/sweetalert2.min.js') ?>"></script>
     <script>
     'use strict';
 
     const API_TAGIHAN_LUNAS = '<?= base_url('home/api/v1/tagihan-lunas') ?>';
-    const URL_CETAK_STRUK_LUNAS = '<?= base_url('struk/bayar_tagihan/') ?>';
+    const URL_CETAK_STRUK_LUNAS = <?= json_encode(base_url('admin-struk')) ?>;
+    const URL_TAGIHAN_LUNAS = <?= json_encode(base_url('other/tagihan/')) ?>;
 
     let dataTagihanLunas = [];
     let dataDetailTagihanLunas = [];
@@ -358,14 +360,15 @@
         const tahun = item.tahun || '';
         const nominal = formatRupiahLunas(item.tagihan);
         const tanggalBayar = formatTanggalLunas(item.tgl_bayar);
-        const linkStruk = URL_CETAK_STRUK_LUNAS + encodeURIComponent(item.uuid || '');
+        const linkTagihan = URL_TAGIHAN_LUNAS + encodeURIComponent(item.uuid || '');
+        const linkStruk = URL_CETAK_STRUK_LUNAS + '?jenis=bulanan&id=' + encodeURIComponent(item.id_tagihan || '');
         return 'Terima kasih Sdr/i ' + nama + ',\\n' +
             'Sudah melakukan pembayaran Tagihan hotspot KassandraWiFi untuk Bulan ' + bulan + ' Tahun ' + tahun +
             '\\n' +
             'Sebesar ' + nominal + ' pada tanggal ' + tanggalBayar + '\\n\\n' +
             'Tetap nikmati layanan hotspot unlimited 24 jam non stop tanpa lemot kecuali saat wifi down dari KassandraWiFi.\\n\\n' +
             'Anda juga bisa mendownload ataupun melihat struk pembayaran lunas tagihan di aplikasi KassandraWiFi\\n' +
-            linkStruk + '\\n\\n' +
+            linkTagihan + '\\n\\n' +
             '_Pesan ini dikirim otomatis oleh system aplikasi KassandraWifi._\\n' +
             '-wifi.kassandra.my.id-';
     }
@@ -393,7 +396,8 @@
     }
 
     function cetakStrukTagihanLunas(id) {
-        window.open(URL_CETAK_STRUK_LUNAS + encodeURIComponent(id), '_blank');
+        const url = URL_CETAK_STRUK_LUNAS + '?jenis=bulanan&id=' + encodeURIComponent(id);
+        window.open(url, '_blank');
     }
 
     async function loadTagihanLunas() {

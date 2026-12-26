@@ -235,6 +235,7 @@
     </button>
 
     <?= $this->include('partials/vendor-scripts') ?>
+    <script src="<?= base_url('assets/js/app.js') ?>"></script>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
@@ -246,7 +247,7 @@
     <script>
     $(document).ready(function() {
         const apiBuatTagihan = "<?= site_url('home/api/v1/tagihan/buat') ?>";
-        const urlHalaman = "<?= site_url('internet/admin/tagihan/buat') ?>";
+        const urlHalaman = "<?= site_url('admin-tagihan-buat') ?>";
 
 
         const toast = (icon, title) => Swal.fire({

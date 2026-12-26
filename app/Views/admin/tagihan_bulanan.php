@@ -75,7 +75,7 @@
         <div class="main-content">
             <div class="page-content">
                 <div class="container-fluid">
-                    <?php echo view('partials/page-title', ['pagetitle' => 'Internet', 'title' => 'Tagihan Bulanan']); ?>
+                    <?php echo view('partials/page-title', ['pagetitle' => 'Administrator', 'title' => 'Tagihan Bulanan']); ?>
                     <div class="row">
                         <div class="col-12">
                             <div class="card">
@@ -112,7 +112,7 @@
                                         <div class="col-xl-3 col-md-6">
                                             <div class="card border summary-card mb-0">
                                                 <div class="card-body">
-                                                    <p class="text-muted mb-1">Total Piutang</p>
+                                                    <p class="text-muted mb-1">Total Belum Bayar</p>
                                                     <h4 id="totalPiutang" class="mb-0 text-danger">Rp 0</h4>
                                                 </div>
                                             </div>
@@ -244,7 +244,7 @@
         </div>
     </div>
     <?= $this->include('partials/vendor-scripts') ?>
-    <!-- SweetAlert2 JS wajib dimuat sebelum script halaman -->
+    <script src="<?= base_url('assets/js/app.js') ?>"></script>
     <script src="<?= base_url('assets/libs/sweetalert2/sweetalert2.min.js') ?>"></script>
     <script>
     if (typeof window.Swal === 'undefined') {
@@ -254,7 +254,7 @@
     <script>
     'use strict';
     const API_TAGIHAN = <?= json_encode(base_url('home/api/v1/tagihan-bulanan')) ?>;
-    const QRIS_BASE_URL = <?= json_encode(base_url('internet/struk/qris/')) ?>;
+    //const QRIS_BASE_URL = <?= json_encode(base_url('other/qris/')) ?>;
     let dataTagihan = [];
     let editModalInstance = null;
 
@@ -375,6 +375,9 @@
                         <button type="button" class="btn btn-sm btn-success btn-whatsapp-tagihan" data-pelanggan="${escapeHtml(item.id_pelanggan)}" title="Kirim WhatsApp">
                             <i class="ri-whatsapp-line"></i>
                         </button>
+                        <button type="button" class="btn btn-sm btn-primary btn-email-tagihan" data-pelanggan="${escapeHtml(item.id_pelanggan)}" title="Kirim Email">
+                            <i class="ri-mail-line"></i>
+                        </button>
                         <button type="button" class="btn btn-sm btn-primary btn-bayar-semua" data-pelanggan="${escapeHtml(item.id_pelanggan)}" title="Konfirmasi Semua Tagihan">
                             <i class="ri-check-double-line"></i>
                         </button>
@@ -456,23 +459,89 @@
             toastError('Data pelanggan tidak ditemukan.');
             return;
         }
+
         const bulanText = Array.isArray(item.bulan_belum) ?
             item.bulan_belum.map(function(b) {
                 return b.label;
             }).join(', ') :
             '';
+
         const totalText = formatRupiah(item.total_tagihan);
+        const tagihanLink = item.url_tagihan || '';
         const uuid = item.uuid_terlama || '';
-        const qrisLink = uuid ? QRIS_BASE_URL + encodeURIComponent(uuid) : '';
+        //const qrisLink = uuid ? QRIS_BASE_URL + encodeURIComponent(uuid) : '';
+
         const pesan =
-            `Pelanggan Yth. Sdr/i ${item.nama}, kami informasikan tagihan internet Anda:\n\nBulan: ${bulanText}\nTotal Biaya Tagihan: ${totalText}\n\nMohon segera melakukan pembayaran demi kenyamanan layanan internet bersama.\n\nBayar lebih mudah dengan QRIS sesuai nominal tagihan Anda.\n${qrisLink ? 'Link pembayaran QRIS Anda:\n' + qrisLink + '\n\n' : ''}Abaikan pesan ini jika sudah melakukan pembayaran. Terima kasih.\n\n_Pesan ini dikirim otomatis oleh sistem aplikasi._`;
+            `Pelanggan Yth. Sdr/i ${item.nama},\n` +
+            `Kami informasikan tagihan hotspot KassandraWiFi Anda:\n\n` +
+            `Bulan: ${bulanText}\n` +
+            `Total Biaya Tagihan: ${totalText}\n\n` +
+            `Sudah dapat dibayarkan mulai hari ini. Mohon segera melakukan pembayaran demi kenyamanan layanan internet bersama.\n\n` +
+            `Bayar lebih mudah dengan QRIS, langsung muncul sesuai nominal tagihan Anda.\n` +
+            `Klik link berikut untuk melihat tagihan dan QRIS:\n` +
+            `${tagihanLink ? tagihanLink + '\n\n' : ''}` +
+            `Anda juga bisa janjian dengan admin kamis agar pembayaran dijemput langsung di lokasi Anda, atau datang ke kantor kami.\n\n` +
+            `Abaikan pesan ini jika sudah melakukan pembayaran.\n` +
+            `Terima kasih.\n\n` +
+            `_Pesan ini dikirim otomatis oleh sistem aplikasi KassandraWiFi._\n` +
+            `-wifi.kassandra.id-`;
+
         const phone = normalizePhone(item.no_hp);
         if (!phone) {
             toastError('Nomor WhatsApp pelanggan belum tersedia.');
             return;
         }
+
+        // if (!tagihanLink && !qrisLink) {
+        //     toastError('Link tagihan tidak tersedia. Periksa UUID pelanggan dan konfigurasi TAGIHAN_JWT_SECRET.');
+        //     return;
+        // }
+
         window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(pesan), '_blank');
     }
+    async function kirimEmailTagihan(idPelanggan) {
+        if (!requireSweetAlert()) return;
+        const item = getPelanggan(idPelanggan);
+        if (!item) {
+            toastError('Data tagihan pelanggan tidak ditemukan.');
+            return;
+        }
+        const konfirmasi = await Swal.fire({
+            title: 'Kirim Email Tagihan?',
+            html: `<div class="text-start"><p>Pelanggan: <strong>${escapeHtml(item.nama || 'Pelanggan')}</strong></p><p>Total tagihan: <strong class="text-danger">${formatRupiah(item.total_tagihan)}</strong></p><p>Email tujuan: <strong>${escapeHtml(item.email || item.email_pelanggan || 'Email akan diperiksa server')}</strong></p></div>`,
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Kirim Email',
+            cancelButtonText: 'Batal',
+            confirmButtonColor: '#2563eb'
+        });
+        if (!konfirmasi.isConfirmed) return;
+        Swal.fire({
+            title: 'Mengirim Email',
+            text: 'Mohon tunggu...',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            didOpen: function() {
+                Swal.showLoading();
+            }
+        });
+        try {
+            const response = await fetch(`${API_TAGIHAN}/${encodeURIComponent(idPelanggan)}/email`, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json'
+                },
+                credentials: 'same-origin'
+            });
+            const result = await response.json();
+            if (!response.ok || result.status !== 'success') throw new Error(result.message ||
+                'Email gagal dikirim.');
+            toastSuccess(result.message || 'Email tagihan berhasil dikirim.');
+        } catch (error) {
+            toastError(error.message);
+        }
+    }
+
     async function bayarTagihan(id) {
         if (!requireSweetAlert()) return;
         const konfirmasi = await Swal.fire({
@@ -511,7 +580,7 @@
         if (!requireSweetAlert()) return;
         const item = getPelanggan(idPelanggan);
         if (!item) {
-            toastError('Data tunggakan pelanggan tidak ditemukan.');
+            toastError('Data tagihan pelanggan tidak ditemukan.');
             return;
         }
         const detail = Array.isArray(item.detail_tagihan) ? item.detail_tagihan : [];
@@ -647,6 +716,11 @@
         const whatsappButton = event.target.closest('.btn-whatsapp-tagihan');
         if (whatsappButton) {
             pesanWhatsApp(whatsappButton.dataset.pelanggan);
+            return;
+        }
+        const emailButton = event.target.closest('.btn-email-tagihan');
+        if (emailButton) {
+            kirimEmailTagihan(emailButton.dataset.pelanggan);
             return;
         }
         const bayarSemuaButton = event.target.closest('.btn-bayar-semua');

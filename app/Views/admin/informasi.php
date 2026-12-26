@@ -105,7 +105,7 @@
         <div class="main-content">
             <div class="page-content">
                 <div class="container-fluid">
-                    <?php echo view('/partials/page-title', ['pagetitle' => 'Internet', 'title' => 'Data Informasi']); ?>
+                    <?php echo view('/partials/page-title', ['pagetitle' => 'Administrator', 'title' => 'Data Informasi']); ?>
                     <div class="card informasi-card">
                         <div class="card-header">
                             <h5 class="card-title mb-0">Manajemen Informasi Internet</h5>

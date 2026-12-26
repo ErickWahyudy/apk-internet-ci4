@@ -9,7 +9,7 @@
                             <img src="/assets/images/logo-sm.png" alt="" height="22">
                         </span>
                         <span class="logo-lg">
-                            <img src="/assets/images/sso-logo.png" alt="" height="65">
+                            <img src="/assets/images/kassandra-logo-wifi.png" alt="" height="65">
                         </span>
                     </a>
 
@@ -18,7 +18,7 @@
                             <img src="/assets/images/logo-sm.png" alt="" height="22">
                         </span>
                         <span class="logo-lg">
-                            <img src="/assets/images/sso-logo.png" alt="" height="65">
+                            <img src="/assets/images/kassandra-logo-wifi.png" alt="" height="65">
                         </span>
                     </a>
                 </div>

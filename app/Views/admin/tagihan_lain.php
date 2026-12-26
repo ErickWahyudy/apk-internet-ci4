@@ -342,8 +342,8 @@
     document.addEventListener("DOMContentLoaded", function() {
         const API_LIST = "<?= rtrim(site_url('home/api/v1/tagihan-lain'), '/') ?>";
         const API_PELANGGAN = API_LIST + "/pelanggan-aktif";
-        const URL_CETAK = "<?= rtrim(site_url('struk/cetak_struk_tagihan_lain'), '/') ?>";
-        const URL_HALAMAN = "<?= rtrim(site_url('internet/admin/tagihan-lain'), '/') ?>";
+        const URL_CETAK = "<?= rtrim(site_url('admin-struk'), '/') ?>";
+        const URL_HALAMAN = "<?= rtrim(site_url('admin-tagihan-lain'), '/') ?>";
         let dt = null;
         let tagihanData = [];
         let pelangganData = [];
@@ -435,7 +435,7 @@
                 <td><div class="tagihan-keterangan">${esc(p.keterangan || "-")}</div></td>
                 <td><div class="tagihan-action">
                     <button type="button" class="btn btn-warning btn-sm" onclick="editTagihan('${esc(id)}')" title="Edit"><i class="mdi mdi-pencil"></i></button>
-                    <a class="btn btn-info btn-sm" href="${URL_CETAK}/${encodeURIComponent(id)}" target="_blank" title="Cetak"><i class="mdi mdi-printer"></i></a>
+                    <a class="btn btn-info btn-sm" href="${URL_CETAK}?jenis=lain&id=${encodeURIComponent(id)}" target="_blank" title="Cetak"><i class="mdi mdi-printer"></i></a>
                     <button type="button" class="btn btn-success btn-sm" onclick="whatsappTagihan('${esc(id)}')" title="WhatsApp"><i class="mdi mdi-whatsapp"></i></button>
                     <button type="button" class="btn btn-danger btn-sm" onclick="hapusTagihan('${esc(id)}')" title="Hapus"><i class="mdi mdi-trash-can"></i></button>
                 </div></td>
